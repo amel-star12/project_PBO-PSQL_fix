@@ -93,6 +93,36 @@ namespace RetailSync.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap Group_58 {
+            get {
+                object obj = ResourceManager.GetObject("Group 58", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Group_70 {
+            get {
+                object obj = ResourceManager.GetObject("Group 70", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Group_701 {
+            get {
+                object obj = ResourceManager.GetObject("Group 701", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap Kelola_Inventori_Toko__4_ {
             get {
                 object obj = ResourceManager.GetObject("Kelola Inventori Toko (4)", resourceCulture);
