@@ -106,6 +106,5 @@ namespace RetailSync.Views.Manager
         {
             // Biarkan kosong
         }
-        
     }
 }

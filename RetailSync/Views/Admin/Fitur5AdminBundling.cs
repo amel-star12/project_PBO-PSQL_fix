@@ -3,7 +3,7 @@ using RetailSync.Models;
 using RetailSync.Views.Admin;
 using System;
 using System.Collections.Generic;
-using System.Linq; // Penting untuk perhitungan LINQ
+using System.Linq;
 using System.Windows.Forms;
 
 namespace RetailSync
@@ -29,7 +29,7 @@ namespace RetailSync
 
         private void LoadDataBundling()
         {
-            // Bersihkan baris yang ada di tabel agar data tidak menumpuk saat di-load ulang
+            // Bersihkan baris yang ada di tabel
             dataGridView1.Rows.Clear();
 
             // Ambil data bersih dari Controller
@@ -53,104 +53,61 @@ namespace RetailSync
                 nomorUrut++;
             }
 
-            // 2. HITUNG DAN TAMPILKAN SUMMARY KE LABEL (KARTU ATAS)
-            int totalPaket = daftarPaket.Count;
-            int paketAktif = daftarPaket.Count(p => p.Status == "Aktif");
-            int paketNonaktif = daftarPaket.Count(p => p.Status == "Nonaktif");
-            int totalTerjual = daftarPaket.Sum(p => p.Terjual);
-
-            // Masukkan ke label summary card
-            label3.Text = totalPaket.ToString();       // Total Paket
-            label6.Text = paketAktif.ToString();       // Paket Aktif
-            label14.Text = paketNonaktif.ToString();   // Total Nonaktif
-            label18.Text = totalTerjual.ToString();    // Total Terjual
+            // 2. HITUNG DAN TAMPILKAN SUMMARY KE LABEL CARD
+            // Penulisan LINQ ini sangat efisien dan bagus!
+            label3.Text = daftarPaket.Count.ToString();
+            label6.Text = daftarPaket.Count(p => p.Status == "Aktif").ToString();
+            label14.Text = daftarPaket.Count(p => p.Status == "Nonaktif").ToString();
+            label18.Text = daftarPaket.Sum(p => p.Terjual).ToString();
         }
 
-        private void button1_Click(object sender, EventArgs e)
-        {
-            DashboardAdmin fitura = new DashboardAdmin();
-            fitura.Show();
-            this.Hide();
-        }
+        // ==========================================
+        // FUNGSI UTAMA NAVIGASI TOMBOL (CLEAN)
+        // ==========================================
+        private void Dashboard_Navigate() { new DashboardAdmin().Show(); this.Hide(); }
+        private void KelolaInventori_Navigate() { new Fitur1AdminKelolaInventoriToko().Show(); this.Hide(); }
+        private void LaporanPenjualan_Navigate() { new Fitur2AdminLihatLaporanPenjualan().Show(); this.Hide(); }
+        private void RiwayatHarga_Navigate() { new Fitur3AdminLihatRiwayatHarga().Show(); this.Hide(); }
+        private void BarangTidakLaku_Navigate() { new Fitur4AdminCekBarangTidakLaku().Show(); this.Hide(); }
+        private void LaporanKeuangan_Navigate() { new Fitur6AdminLaporanKeuangan().Show(); this.Hide(); }
+        private void ProdukTerlaris_Navigate() { new Fitur7AdminLihatProdukTerlaris().Show(); this.Hide(); }
 
-        private void button10_Click(object sender, EventArgs e)
-        {
-            // Tombol fungsionalitas lain (jika ada)
-        }
+        // ==========================================
+        // EVENT HANDLER NAVIGASI 
+        // ==========================================
+        private void button1_Click(object sender, EventArgs e) => Dashboard_Navigate();
+        private void button2_Click_2(object sender, EventArgs e) => KelolaInventori_Navigate();
+        private void button3_Click_1(object sender, EventArgs e) => LaporanPenjualan_Navigate();
+        private void button4_Click_1(object sender, EventArgs e) => RiwayatHarga_Navigate();
+        private void button5_Click_1(object sender, EventArgs e) => BarangTidakLaku_Navigate();
 
-        private void button2_Click_1(object sender, EventArgs e)
-        {
-            // Tombol fungsionalitas lain (jika ada)
-        }
+        // FIX BUG: Tombol Bundling (menu ini sendiri), cukup me-refresh data saja
+        private void button6_Click(object sender, EventArgs e) => LoadDataBundling();
 
+        private void button7_Click_1(object sender, EventArgs e) => LaporanKeuangan_Navigate();
+        private void button8_Click_1(object sender, EventArgs e) => ProdukTerlaris_Navigate();
+
+        // Tombol Logout
         private void button9_Click(object sender, EventArgs e)
         {
-            // 1. Munculkan dialog konfirmasi keluar sistem
             DialogResult pilihan = MessageBox.Show(
                 "Yakin nih mau keluar dari sistem? \nPastikan semua kerjaan hari ini sudah tersimpan, ya! 👀",
                 "Konfirmasi Keluar",
                 MessageBoxButtons.YesNo,
                 MessageBoxIcon.Question,
-                MessageBoxDefaultButton.Button2 // Fokus otomatis ke tombol 'No'
+                MessageBoxDefaultButton.Button2
             );
 
-            // 2. Jika user mengklik 'Yes'
             if (pilihan == DialogResult.Yes)
             {
                 this.Hide();
-
-                _Login formLogin = new _Login();
-                formLogin.ShowDialog();
-
+                new _Login().ShowDialog();
                 this.Close();
             }
         }
 
-        private void button2_Click_2(object sender, EventArgs e)
-        {
-            Fitur1AdminKelolaInventoriToko fitur1a = new Fitur1AdminKelolaInventoriToko();
-            fitur1a.Show();
-            this.Hide();
-        }
-
-        private void button3_Click_1(object sender, EventArgs e)
-        {
-            Fitur2AdminLihatLaporanPenjualan fitur2a = new Fitur2AdminLihatLaporanPenjualan();
-            fitur2a.Show();
-            this.Hide();
-        }
-
-        private void button4_Click_1(object sender, EventArgs e)
-        {
-            Fitur3AdminLihatRiwayatHarga fitur3a = new Fitur3AdminLihatRiwayatHarga();
-            fitur3a.Show();
-            this.Hide();
-        }
-
-        private void button5_Click_1(object sender, EventArgs e)
-        {
-            Fitur4AdminCekBarangTidakLaku fitur4a = new Fitur4AdminCekBarangTidakLaku();
-            fitur4a.Show();
-            this.Hide();
-        }
-
-        private void button7_Click_1(object sender, EventArgs e)
-        {
-            Fitur6AdminLaporanKeuangan fitur6a = new Fitur6AdminLaporanKeuangan();
-            fitur6a.Show();
-            this.Hide();
-        }
-
-        private void button8_Click_1(object sender, EventArgs e)
-        {
-            Fitur7AdminLihatProdukTerlaris fitur7a = new Fitur7AdminLihatProdukTerlaris();
-            fitur7a.Show();
-            this.Hide();
-        }
-
-        private void button6_Click(object sender, EventArgs e)
-        {
-            // Tombol fungsionalitas lain (jika ada)
-        }
+        // Event handler kosong / sisaan designer dibiarkan agar tidak error
+        private void button10_Click(object sender, EventArgs e) { }
+        private void button2_Click_1(object sender, EventArgs e) { }
     }
 }

@@ -13,7 +13,6 @@ namespace RetailSync.Views.Admin
 {
     public partial class Fitur1AdminKelolaInventoriToko : Form
     {
-        // Variabel untuk logika CRUD
         private InventoriController _controller;
         private int _idProdukTerpilih = 0;
 
@@ -21,13 +20,11 @@ namespace RetailSync.Views.Admin
         {
             InitializeComponent();
 
-            // 1. Inisialisasi controller
             _controller = new InventoriController();
-
             this.WindowState = FormWindowState.Maximized;
 
-            // 2. KUNCI UTAMA: Daftarkan semua event secara programmatik agar PASTI BERFUNGSI
-            // Ini memicu fungsi CRUD berjalan walaupun di Designer belum di-klik ganda.
+            // FIX: Pastikan pemasangan Event ini sesuai dengan fisik tombol di Designer Anda!
+            // Di bawah ini diasumsikan b13=Tambah, b12=Edit, b11=Hapus, b10=Reset
             button13.Click += ButtonTambah_Click;     // button13 = Tombol Tambah
             button12.Click += ButtonEdit_Click;       // button12 = Tombol Edit
             button11.Click += ButtonHapus_Click;      // button11 = Tombol Hapus
@@ -37,7 +34,6 @@ namespace RetailSync.Views.Admin
             dataGridView1.CellClick += DataGridView1_CellClick;
             checkBox1.CheckedChanged += CheckBoxKadaluarsa_CheckedChanged;
 
-            // Daftarkan event Load form
             this.Load += Fitur1AdminKelolaInventoriToko_Load;
         }
 
@@ -45,20 +41,18 @@ namespace RetailSync.Views.Admin
         {
             LoadDataProduk();
 
-            // Set pilihan default komponen combo box jika ada isinya
             if (comboBox1.Items.Count > 0) comboBox1.SelectedIndex = 0;
             if (comboBox2.Items.Count > 0) comboBox2.SelectedIndex = 0;
             dateTimePicker1.Enabled = false;
         }
 
         // ========================================================================
-        // 1. BAGIAN LOGIKA CRUD INVENTORI (SUDAH DISESUAIKAN DENGAN CONTROLLER)
+        // 1. BAGIAN LOGIKA CRUD INVENTORI
         // ========================================================================
 
-        // Fungsi utama untuk memuat data ke DataGridView
         private void LoadDataProduk(string keyword = "")
         {
-            dataGridView1.Rows.Clear(); // Bersihkan isi tabel dulu
+            dataGridView1.Rows.Clear();
             DataTable dt = _controller.GetProduk(keyword);
 
             foreach (DataRow row in dt.Rows)
@@ -79,12 +73,10 @@ namespace RetailSync.Views.Admin
                     tglExpiredStr = tglExpiredDate.Value.ToString("dd/MM/yyyy");
                 }
 
-                // Kalkulasi Status Inventori
                 string statusInventori = "Aman";
                 if (stok == 0) statusInventori = "Habis";
                 else if (stok < 10) statusInventori = "Menipis";
 
-                // Kalkulasi Kondisi Expired
                 string kondisiExpired = "Tidak Ada";
                 if (punyaExpired && tglExpiredDate.HasValue)
                 {
@@ -94,30 +86,27 @@ namespace RetailSync.Views.Admin
                     else kondisiExpired = "Aman";
                 }
 
-                // Masukkan data ke DataGridView berdasarkan nama kolom desainer Anda
                 dataGridView1.Rows.Add(id, nama, kategori, hargaBeli, hargaJual, stok, tglExpiredStr, statusInventori, kondisiExpired);
             }
         }
 
-        // Event saat text pencarian diketik
         private void textBox1_TextChanged(object sender, EventArgs e)
         {
             LoadDataProduk(textBox1.Text);
         }
 
-        // Event saat CheckBox Punya Kadaluarsa di-klik
         private void CheckBoxKadaluarsa_CheckedChanged(object sender, EventArgs e)
         {
             dateTimePicker1.Enabled = checkBox1.Checked;
         }
 
-        // Event saat baris di DataGridView di-klik untuk edit/hapus
         private void DataGridView1_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex >= 0)
             {
                 DataGridViewRow row = dataGridView1.Rows[e.RowIndex];
 
+                // PASTIKAN: Nama kolom string ini ("colID", dll) sudah sesuai dengan name kolom di DataGridView Designer Anda
                 _idProdukTerpilih = Convert.ToInt32(row.Cells["colID"].Value);
                 textBox2.Text = row.Cells["colNama"].Value.ToString();
                 comboBox2.Text = row.Cells["colKategori"].Value.ToString();
@@ -141,7 +130,7 @@ namespace RetailSync.Views.Admin
             }
         }
 
-        // TOMBOL TAMBAH DATA (button10)
+        // TOMBOL TAMBAH DATA (button13)
         private void ButtonTambah_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(textBox2.Text) || string.IsNullOrWhiteSpace(textBox3.Text) || string.IsNullOrWhiteSpace(textBox4.Text))
@@ -150,10 +139,15 @@ namespace RetailSync.Views.Admin
                 return;
             }
 
+            // Validasi input angka aman agar tidak crash
+            if (!decimal.TryParse(textBox3.Text, out decimal hargaBeli) || !decimal.TryParse(textBox4.Text, out decimal hargaJual))
+            {
+                MessageBox.Show("Harga Beli dan Harga Jual harus berupa angka valid tanpa huruf/simbol!", "Peringatan", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             string nama = textBox2.Text;
             string kategori = comboBox2.Text;
-            decimal hargaBeli = Convert.ToDecimal(textBox3.Text);
-            decimal hargaJual = Convert.ToDecimal(textBox4.Text);
             int stok = (int)numericUpDown1.Value;
             bool punyaExpired = checkBox1.Checked;
             DateTime? tglExpired = punyaExpired ? dateTimePicker1.Value : (DateTime?)null;
@@ -166,7 +160,7 @@ namespace RetailSync.Views.Admin
             }
         }
 
-        // TOMBOL EDIT DATA (button11)
+        // TOMBOL EDIT DATA (button12)
         private void ButtonEdit_Click(object sender, EventArgs e)
         {
             if (_idProdukTerpilih == 0)
@@ -175,10 +169,15 @@ namespace RetailSync.Views.Admin
                 return;
             }
 
+            // Validasi input angka aman agar tidak crash
+            if (!decimal.TryParse(textBox3.Text, out decimal hargaBeli) || !decimal.TryParse(textBox4.Text, out decimal hargaJual))
+            {
+                MessageBox.Show("Harga Beli dan Harga Jual harus berupa angka valid!", "Peringatan", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             string nama = textBox2.Text;
             string kategori = comboBox2.Text;
-            decimal hargaBeli = Convert.ToDecimal(textBox3.Text);
-            decimal hargaJual = Convert.ToDecimal(textBox4.Text);
             int stok = (int)numericUpDown1.Value;
             bool punyaExpired = checkBox1.Checked;
             DateTime? tglExpired = punyaExpired ? dateTimePicker1.Value : (DateTime?)null;
@@ -191,7 +190,7 @@ namespace RetailSync.Views.Admin
             }
         }
 
-        // TOMBOL HAPUS DATA (button12)
+        // TOMBOL HAPUS DATA (button11)
         private void ButtonHapus_Click(object sender, EventArgs e)
         {
             if (_idProdukTerpilih == 0)
@@ -212,7 +211,7 @@ namespace RetailSync.Views.Admin
             }
         }
 
-        // TOMBOL RESET DATA (button13)
+        // TOMBOL RESET DATA (button10)
         private void ButtonReset_Click(object sender, EventArgs e)
         {
             _idProdukTerpilih = 0;
@@ -226,7 +225,7 @@ namespace RetailSync.Views.Admin
         }
 
         // ========================================================================
-        // 2. BAGIAN NAVIGASI SIDEBAR (TETAP SESUAI DESIGNER ADMIN ASLI)
+        // 2. BAGIAN NAVIGASI SIDEBAR
         // ========================================================================
 
         private void button1_Click(object sender, EventArgs e)
@@ -236,10 +235,7 @@ namespace RetailSync.Views.Admin
             this.Hide();
         }
 
-        private void button2_Click(object sender, EventArgs e)
-        {
-            // Halaman ini sendiri, biarkan kosong
-        }
+        private void button2_Click(object sender, EventArgs e) { }
 
         private void button3_Click_1(object sender, EventArgs e)
         {
@@ -302,7 +298,7 @@ namespace RetailSync.Views.Admin
             }
         }
 
-        // Penampung method kosong bawaan designer asli agar tidak memicu error kompilasi
+        // Method kosong bawaan designer dibiarkan agar tidak merusak file .designer.cs
         private void button3_Click(object sender, EventArgs e) { }
         private void button4_Click(object sender, EventArgs e) { }
         private void button5_Click(object sender, EventArgs e) { }
@@ -310,15 +306,7 @@ namespace RetailSync.Views.Admin
         private void button7_Click(object sender, EventArgs e) { }
         private void button8_Click(object sender, EventArgs e) { }
         private void button10_Click(object sender, EventArgs e) { }
-
-        private void button13_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void button12_Click(object sender, EventArgs e)
-        {
-
-        }
+        private void button13_Click(object sender, EventArgs e) { }
+        private void button12_Click(object sender, EventArgs e) { }
     }
 }

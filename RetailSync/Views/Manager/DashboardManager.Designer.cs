@@ -135,7 +135,8 @@
             // 
             // button10
             // 
-            button10.BackgroundImage = (Image)resources.GetObject("button10.BackgroundImage");
+            button10.BackColor = Color.SlateGray;
+            button10.BackgroundImage = Properties.Resources.Rectangle_1__2_;
             button10.FlatStyle = FlatStyle.Popup;
             button10.Image = (Image)resources.GetObject("button10.Image");
             button10.Location = new Point(-19, 790);
@@ -143,7 +144,7 @@
             button10.Name = "button10";
             button10.Size = new Size(304, 108);
             button10.TabIndex = 21;
-            button10.UseVisualStyleBackColor = true;
+            button10.UseVisualStyleBackColor = false;
             button10.Click += button10_Click;
             // 
             // button9

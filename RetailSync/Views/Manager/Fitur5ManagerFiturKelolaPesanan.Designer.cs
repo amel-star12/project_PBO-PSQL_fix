@@ -115,10 +115,10 @@
             button10.BackgroundImage = (Image)resources.GetObject("button10.BackgroundImage");
             button10.FlatStyle = FlatStyle.Popup;
             button10.Image = (Image)resources.GetObject("button10.Image");
-            button10.Location = new Point(-30, 744);
+            button10.Location = new Point(0, 747);
             button10.Margin = new Padding(4, 5, 4, 5);
             button10.Name = "button10";
-            button10.Size = new Size(317, 108);
+            button10.Size = new Size(287, 105);
             button10.TabIndex = 18;
             button10.UseVisualStyleBackColor = true;
             button10.Click += button10_Click_1;

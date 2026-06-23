@@ -8,6 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using RetailSync.Controllers; // <-- Tambahan ini agar bisa memanggil DashboardController
 
 namespace RetailSync
 {
@@ -21,7 +22,32 @@ namespace RetailSync
 
         private void DashboardManager_Load(object sender, EventArgs e)
         {
+            // 1. Panggil Controller
+            DashboardController dashboardCtrl = new DashboardController();
 
+            // 2. Tarik Data Statistik
+            dashboardCtrl.LoadDashboardData(
+                out decimal jualHari,
+                out int trxHari,
+                out int stokMenipis,
+                out int stokHabis,
+                out int totalProduk,
+                out decimal jualBulan,
+                out int trxBulan
+            );
+
+            // 3. Tampilkan ke Label UI Sesuai Urutan Anda
+
+            // --- BARIS ATAS ---
+            label3.Text = "Rp" + jualHari.ToString("N0"); // Penjualan Hari Ini
+            label8.Text = trxHari.ToString();             // Transaksi Hari Ini
+            label14.Text = stokMenipis.ToString();        // Stok Menipis (Stok 1 hingga 10)
+            label18.Text = stokHabis.ToString();          // Stok Habis (Stok 0)
+
+            // --- BARIS BAWAH ---
+            label22.Text = totalProduk.ToString();        // Total Variasi Produk
+            label26.Text = "Rp" + jualBulan.ToString("N0"); // Penjualan Bulan Ini
+            label30.Text = trxBulan.ToString();           // Transaksi Bulan Ini
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -68,7 +94,7 @@ namespace RetailSync
 
         private void button2_Click(object sender, EventArgs e)
         {
-
+            // DIBIARKAN KOSONG: Agar tidak terjadi error di halaman Form Designer
         }
 
         private void button11_Click(object sender, EventArgs e)

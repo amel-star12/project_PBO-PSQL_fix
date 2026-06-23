@@ -67,6 +67,9 @@
             colTotal = new DataGridViewTextBoxColumn();
             label15 = new Label();
             button3 = new Button();
+            button4 = new Button();
+            label16 = new Label();
+            label17 = new Label();
             panel1.SuspendLayout();
             tableLayoutPanel1.SuspendLayout();
             panel2.SuspendLayout();
@@ -481,20 +484,56 @@
             // 
             // button3
             // 
+            button3.Cursor = Cursors.Hand;
             button3.FlatStyle = FlatStyle.Popup;
             button3.Image = (Image)resources.GetObject("button3.Image");
-            button3.Location = new Point(1559, 460);
+            button3.Location = new Point(1414, 460);
             button3.Name = "button3";
-            button3.Size = new Size(125, 28);
+            button3.Size = new Size(114, 31);
             button3.TabIndex = 23;
             button3.UseVisualStyleBackColor = true;
             button3.Click += button3_Click;
+            // 
+            // button4
+            // 
+            button4.Cursor = Cursors.Hand;
+            button4.FlatStyle = FlatStyle.Popup;
+            button4.Image = (Image)resources.GetObject("button4.Image");
+            button4.Location = new Point(1570, 460);
+            button4.Name = "button4";
+            button4.Size = new Size(114, 31);
+            button4.TabIndex = 24;
+            button4.UseVisualStyleBackColor = true;
+            button4.Click += button4_Click;
+            // 
+            // label16
+            // 
+            label16.AutoSize = true;
+            label16.Font = new Font("Segoe UI", 9F, FontStyle.Italic, GraphicsUnit.Point, 0);
+            label16.Location = new Point(1555, 432);
+            label16.Name = "label16";
+            label16.Size = new Size(131, 25);
+            label16.TabIndex = 25;
+            label16.Text = "Paket Bundling";
+            // 
+            // label17
+            // 
+            label17.AutoSize = true;
+            label17.Font = new Font("Segoe UI", 9F, FontStyle.Italic, GraphicsUnit.Point, 0);
+            label17.Location = new Point(1405, 432);
+            label17.Name = "label17";
+            label17.Size = new Size(122, 25);
+            label17.TabIndex = 26;
+            label17.Text = "ProdukSatuan";
             // 
             // Fitur2ManagerTransaksiKasir
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1924, 1050);
+            Controls.Add(label17);
+            Controls.Add(label16);
+            Controls.Add(button4);
             Controls.Add(button3);
             Controls.Add(panel4);
             Controls.Add(dateTimePicker2);
@@ -566,5 +605,8 @@
         private DataGridViewTextBoxColumn colProduk;
         private DataGridViewTextBoxColumn colTotal;
         private Button button3;
+        private Button button4;
+        private Label label16;
+        private Label label17;
     }
 }

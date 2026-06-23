@@ -16,6 +16,7 @@ namespace RetailSync
             _transaksiController = new TransaksiController();
 
             this.WindowState = FormWindowState.Maximized;
+
             // Setup DataGridView agar tidak membuat kolom duplikat secara otomatis
             dataGridView1.AutoGenerateColumns = false;
 
@@ -51,9 +52,11 @@ namespace RetailSync
         private void LoadDataTransaksi()
         {
             DateTime startDate = dateTimePicker1.Value;
-            DateTime endDate = dateTimePicker2.Value;
 
-            // Validasi: Cegah user memasukkan range waktu terbalik (misal Dari tgl 20 S/d tgl 10)
+            // Trik agar transaksi di hari yang sama pada jam malam tetap terbaca
+            DateTime endDate = dateTimePicker2.Value.Date.AddDays(1).AddTicks(-1);
+
+            // Validasi: Cegah user memasukkan range waktu terbalik
             if (startDate > endDate)
             {
                 MessageBox.Show("Tanggal mulai tidak boleh lebih besar dari tanggal akhir.", "Peringatan", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -69,130 +72,85 @@ namespace RetailSync
             // Masukkan data ke tabel grid
             dataGridView1.DataSource = dt;
 
-            // Update Label Rekapitulasi (Sesuai penamaan di Designer-mu: label2 & label8)
+            // Format kolom Total menjadi nominal uang jika ada (Opsional tapi bagus)
+            if (dataGridView1.Columns["colTotal"] != null)
+            {
+                dataGridView1.Columns["colTotal"].DefaultCellStyle.Format = "N0";
+            }
+
+            // Update Label Rekapitulasi
             label2.Text = totalTransaksi.ToString() + " Trx";
             label8.Text = "Rp " + totalPemasukan.ToString("N0");
         }
 
-        // --- Event handler untuk tombol abaikan dulu sesuai instruksi ---
-        private void button5_Click(object sender, EventArgs e)
-        {
-            // TODO: Logika navigasi ditaruh di sini nanti
-        }
+        // ==========================================
+        // FUNGSI UTAMA NAVIGASI TOMBOL (CLEAN)
+        // ==========================================
+        private void Dashboard_Navigate() { new DashboardManager().Show(); this.Hide(); }
+        private void UpdateStok_Navigate() { new Update_Stok_Otomatis().Show(); this.Hide(); }
+        private void LaporanHarian_Navigate() { new Fitur4ManagerLaporanHarian().Show(); this.Hide(); }
+        private void KelolaPesanan_Navigate() { new Fitur5ManagerFiturKelolaPesanan().Show(); this.Hide(); }
+        private void Monitoring_Navigate() { new Fitur6ManagerFiturMonitoring().Show(); this.Hide(); }
 
-        private void button2_Click(object sender, EventArgs e)
-        {
-            DashboardManager fiturm = new DashboardManager();
-            fiturm.Show();
-            this.Hide();
-        }
-        private void button1_Click(object sender, EventArgs e)
-        {
+        // ==========================================
+        // EVENT HANDLER TOMBOL
+        // ==========================================
+        private void button2_Click(object sender, EventArgs e) => Dashboard_Navigate();
 
-        }
-
-        private void button6_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void button7_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void button8_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void button9_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void button10_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void button11_Click(object sender, EventArgs e)
-        {
-            {
-                // 1. Munculkan dialog konfirmasi dengan kata-kata yang lebih "humanis"
-                DialogResult pilihan = MessageBox.Show(
-                    "Yakin nih mau keluar dari sistem? \nPastikan semua kerjaan hari ini sudah tersimpan, ya! 👀",
-                    "Konfirmasi Keluar",
-                    MessageBoxButtons.YesNo,
-                    MessageBoxIcon.Question,
-                    MessageBoxDefaultButton.Button2 // Fokus otomatis ke tombol 'No' biar nggak salah pencet
-                );
-
-                // 2. Jika user mengklik 'Yes'
-                if (pilihan == DialogResult.Yes)
-                {
-                    // Sembunyikan form admin saat ini
-                    this.Hide();
-
-                    // Buka kembali halaman Login (GANTI 'FormLogin' dengan nama form login asli Anda)
-                    _Login formLogin = new _Login();
-                    formLogin.ShowDialog();
-
-                    // Tutup form admin sepenuhnya dari memory setelah form login ditutup
-                    this.Close();
-                }
-            }
-        }
-
-        private void button7_Click_1(object sender, EventArgs e)
-        {
-            Update_Stok_Otomatis fitur3m = new Update_Stok_Otomatis();
-            fitur3m.Show();
-            this.Hide();
-        }
-
-        private void button1_Click_1(object sender, EventArgs e)
-        {
-            Update_Stok_Otomatis fitur3m = new Update_Stok_Otomatis();
-            fitur3m.Show();
-            this.Hide();
-        }
-
-        private void button8_Click_1(object sender, EventArgs e)
-        {
-            Fitur4ManagerLaporanHarian fitur4m = new Fitur4ManagerLaporanHarian();
-            fitur4m.Show();
-            this.Hide();
-        }
-
-        private void button9_Click_1(object sender, EventArgs e)
-        {
-            Fitur5ManagerFiturKelolaPesanan fitur5m = new Fitur5ManagerFiturKelolaPesanan();
-            fitur5m.Show();
-            this.Hide();
-        }
-
-        private void button10_Click_1(object sender, EventArgs e)
-        {
-            Fitur6ManagerFiturMonitoring fitur6m = new Fitur6ManagerFiturMonitoring();
-            fitur6m.Show();
-            this.Hide();
-        }
-
-        private void Fitur2ManagerTransaksiKasir_Load_1(object sender, EventArgs e)
-        {
-
-        }
-
-        private void tableLayoutPanel2_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
+        // FIX UTAMA: Tombol Tambah Transaksi
         private void button3_Click(object sender, EventArgs e)
         {
             Fitur2Transaksi fiturtambah = new Fitur2Transaksi();
-            fiturtambah.Show();
+
+            // 1. Gunakan ShowDialog() agar form Manager ini menunggu sampai popup selesai
+            fiturtambah.ShowDialog();
+
+            // 2. Setelah popup ditutup (kasir selesai input), LANGSUNG REFRESH DATA!
+            LoadDataTransaksi();
+        }
+
+        private void button7_Click_1(object sender, EventArgs e) => UpdateStok_Navigate();
+        private void button1_Click_1(object sender, EventArgs e) => UpdateStok_Navigate();
+
+        private void button8_Click_1(object sender, EventArgs e) => LaporanHarian_Navigate();
+        private void button9_Click_1(object sender, EventArgs e) => KelolaPesanan_Navigate();
+        private void button10_Click_1(object sender, EventArgs e) => Monitoring_Navigate();
+
+        // Tombol Logout Manager
+        private void button11_Click(object sender, EventArgs e)
+        {
+            DialogResult pilihan = MessageBox.Show(
+                "Yakin nih mau keluar dari sistem? \nPastikan semua kerjaan hari ini sudah tersimpan, ya! 👀",
+                "Konfirmasi Keluar",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question,
+                MessageBoxDefaultButton.Button2
+            );
+
+            if (pilihan == DialogResult.Yes)
+            {
+                this.Hide();
+                new _Login().ShowDialog();
+                this.Close();
+            }
+        }
+
+        // Event kosong / duplikat dibiarkan untuk mencegah error di Designer
+        private void button1_Click(object sender, EventArgs e) { }
+        private void button5_Click(object sender, EventArgs e) { }
+        private void button6_Click(object sender, EventArgs e) { }
+        private void button7_Click(object sender, EventArgs e) { }
+        private void button8_Click(object sender, EventArgs e) { }
+        private void button9_Click(object sender, EventArgs e) { }
+        private void button10_Click(object sender, EventArgs e) { }
+        private void Fitur2ManagerTransaksiKasir_Load_1(object sender, EventArgs e) { }
+        private void tableLayoutPanel2_Paint(object sender, PaintEventArgs e) { }
+
+        private void button4_Click(object sender, EventArgs e)
+        {
+            Fitur2TransaksiBundling fiturtransaksibund = new Fitur2TransaksiBundling();
+            fiturtransaksibund.ShowDialog();
+            LoadDataTransaksi();
         }
     }
 }

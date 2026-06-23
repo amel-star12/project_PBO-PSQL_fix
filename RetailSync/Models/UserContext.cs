@@ -1,34 +1,92 @@
-﻿namespace RetailSync.Models
+// ============================================================
+//  MATERI: ENKAPSULASI (Data Hiding pada Static Class)
+//  FILE  : UserContext.cs
+//  TOPIK : - Static class untuk sesi pengguna aktif
+//          - Enkapsulasi: data sesi tidak bisa diubah sembarangan
+//          - Setter dibatasi agar hanya bisa diset oleh Login
+// ============================================================
+
+using System;
+
+namespace RetailSync.Models
 {
     /// <summary>
-    /// Kelas static untuk menyimpan informasi sesi (session) pengguna yang sedang aktif.
-    /// Karena bersifat static, data ini dapat diakses langsung dari Form atau Controller mana pun tanpa perlu instansiasi.
+    /// Static class untuk menyimpan data sesi pengguna yang sedang aktif.
+    ///
+    /// ENKAPSULASI pada level static class:
+    /// - Data sesi diproteksi agar tidak bisa diubah sembarangan dari luar
+    /// - Perubahan hanya melalui method IsiSesi() dan Clear()
+    /// - IdRole dan NamaRole tidak bisa diubah setelah login
     /// </summary>
     public static class UserContext
     {
-        // Menyimpan ID unik pengguna dari database (Primary Key)
-        public static int IdPengguna { get; set; }
+        // ---------------------------------------------------------
+        // ENKAPSULASI — private backing fields (static)
+        // ---------------------------------------------------------
+        private static int    _idPengguna;
+        private static string _nama        = string.Empty;
+        private static string _username    = string.Empty;
+        private static int    _idRole;
+        private static string _namaRole    = string.Empty;
+        private static DateTime? _waktuLogin;
 
-        // Menyimpan Nama lengkap pengguna (misal: "Budi Santoso")
-        public static string Nama { get; set; } = string.Empty;
+        // ---------------------------------------------------------
+        // Public properties — hanya bisa dibaca dari luar
+        // Penulisan hanya via IsiSesi()
+        // ---------------------------------------------------------
+        public static int     IdPengguna  => _idPengguna;
+        public static string  Nama        => _nama;
+        public static string  Username    => _username;
+        public static int     IdRole      => _idRole;
+        public static string  NamaRole    => _namaRole;
+        public static DateTime? WaktuLogin => _waktuLogin;
+        public static bool    IsLoggedIn  => _idPengguna > 0;
 
-        // Menyimpan Username yang digunakan untuk login (misal: "budi_mgr")
-        public static string Username { get; set; } = string.Empty;
+        // Computed
+        public static bool IsAdmin   => _idRole == 1;
+        public static bool IsManager => _idRole == 2;
 
-        // Menyimpan ID Role dari tabel roles (misal: 1 untuk Admin, 2 untuk Manager)
-        public static int IdRole { get; set; }
+        public static string DurasiSesi =>
+            _waktuLogin.HasValue
+            ? $"{(int)(DateTime.Now - _waktuLogin.Value).TotalMinutes} menit"
+            : "-";
 
-        // Menyimpan Nama Hak Akses / Jabatan (misal: "Admin" atau "Manager")
-        public static string NamaRole { get; set; } = string.Empty;
+        // ---------------------------------------------------------
+        // ENKAPSULASI — Perubahan data sesi HANYA lewat method ini
+        // ---------------------------------------------------------
 
-        /// Fungsi untuk membersihkan semua data sesi saat pengguna Logout
+        /// <summary>
+        /// Mengisi data sesi setelah login berhasil.
+        /// Satu-satunya cara untuk mengubah data sesi dari luar.
+        /// </summary>
+        public static void IsiSesi(int id, string nama, string username, int idRole, string namaRole)
+        {
+            if (id <= 0)                     throw new ArgumentException("ID pengguna tidak valid.");
+            if (string.IsNullOrWhiteSpace(nama))    throw new ArgumentException("Nama tidak boleh kosong.");
+            if (string.IsNullOrWhiteSpace(username)) throw new ArgumentException("Username tidak boleh kosong.");
+
+            _idPengguna = id;
+            _nama       = nama.Trim();
+            _username   = username.Trim().ToLower();
+            _idRole     = idRole;
+            _namaRole   = namaRole;
+            _waktuLogin = DateTime.Now;
+        }
+
+        /// <summary>Menghapus semua data sesi saat logout.</summary>
         public static void Clear()
         {
-            IdPengguna = 0;
-            Nama = string.Empty;
-            Username = string.Empty;
-            IdRole = 0;
-            NamaRole = string.Empty;
+            _idPengguna = 0;
+            _nama       = string.Empty;
+            _username   = string.Empty;
+            _idRole     = 0;
+            _namaRole   = string.Empty;
+            _waktuLogin = null;
         }
+
+        public static string GetInfoSesi()
+            => IsLoggedIn
+               ? $"Sesi: {Nama} ({NamaRole}) | Login: {WaktuLogin:HH:mm} | Durasi: {DurasiSesi}"
+               : "Tidak ada sesi aktif";
     }
 }

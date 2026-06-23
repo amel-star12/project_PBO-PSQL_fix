@@ -8,7 +8,6 @@ namespace RetailSync.Controllers
 {
     public class KelolaPesananController
     {
-        // 1. Mengambil data Daftar Produk (Untuk DataGridView1) dengan fitur Cari & Filter
         public DataTable GetDaftarProduk(string search = "", string kategori = "Semua Kategori")
         {
             DataTable dt = new DataTable();
@@ -51,7 +50,6 @@ namespace RetailSync.Controllers
             return dt;
         }
 
-        // 2. Mengambil data untuk Dropdown / ComboBox Produk
         public DataTable GetDropdownProduk()
         {
             DataTable dt = new DataTable();
@@ -71,12 +69,12 @@ namespace RetailSync.Controllers
             return dt;
         }
 
-        // 3. Proses Transaksi Simpan Restock (Update Stok & Catat Riwayat)
+        // FUNGSI RESTOCK DIKEMBALIKAN KE VERSI AMAN (Tanpa Insert ke tabel fiktif)
         public bool SimpanRestock(int idProduk, int stokLama, int jumlahTambah)
         {
             using var conn = DatabaseHelper.GetConnection();
             conn.Open();
-            using var trx = conn.BeginTransaction(); // Gunakan transaction agar aman
+            using var trx = conn.BeginTransaction();
 
             try
             {
@@ -113,7 +111,6 @@ namespace RetailSync.Controllers
             }
         }
 
-        // 4. Mengambil Riwayat Restock (Untuk DataGridView2)
         public DataTable GetRiwayatRestock()
         {
             DataTable dt = new DataTable();

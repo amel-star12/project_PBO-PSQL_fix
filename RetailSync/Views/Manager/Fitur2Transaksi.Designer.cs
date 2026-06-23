@@ -38,7 +38,6 @@
             ColHargaSatuan = new DataGridViewTextBoxColumn();
             ColQty = new DataGridViewTextBoxColumn();
             ColSub = new DataGridViewTextBoxColumn();
-            groupBox2 = new GroupBox();
             label2 = new Label();
             label3 = new Label();
             label4 = new Label();
@@ -62,12 +61,12 @@
             // 
             // groupBox1
             // 
-            groupBox1.Location = new Point(23, 77);
+            groupBox1.Location = new Point(23, 88);
             groupBox1.Name = "groupBox1";
             groupBox1.Size = new Size(144, 31);
             groupBox1.TabIndex = 1;
             groupBox1.TabStop = false;
-            groupBox1.Text = "Informasi Sesi";
+            groupBox1.Text = "KASIR";
             // 
             // button1
             // 
@@ -146,15 +145,6 @@
             ColSub.Name = "ColSub";
             ColSub.Width = 150;
             // 
-            // groupBox2
-            // 
-            groupBox2.Location = new Point(24, 133);
-            groupBox2.Name = "groupBox2";
-            groupBox2.Size = new Size(143, 31);
-            groupBox2.TabIndex = 5;
-            groupBox2.TabStop = false;
-            groupBox2.Text = "Input Produk...";
-            // 
             // label2
             // 
             label2.AutoSize = true;
@@ -223,10 +213,11 @@
             // comboBox1
             // 
             comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(22, 131);
+            comboBox1.Location = new Point(22, 144);
             comboBox1.Name = "comboBox1";
             comboBox1.Size = new Size(182, 33);
             comboBox1.TabIndex = 13;
+            comboBox1.Text = "Pilih Produk";
             comboBox1.Click += cmdProduk;
             // 
             // Fitur2Transaksi
@@ -235,7 +226,6 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ControlDark;
             ClientSize = new Size(778, 544);
-            Controls.Add(groupBox2);
             Controls.Add(comboBox1);
             Controls.Add(label6);
             Controls.Add(label5);
@@ -264,7 +254,6 @@
         private Button button1;
         private Button button2;
         private DataGridView dataGridView1;
-        private GroupBox groupBox2;
         private Label label2;
         private Label label3;
         private Label label4;

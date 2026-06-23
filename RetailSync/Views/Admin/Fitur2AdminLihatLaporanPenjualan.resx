@@ -711,7 +711,7 @@
   <data name="button2.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAIMAAAAkCAYAAACqhIkwAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
-        EQAACxEBf2RfkQAAAA50RVh0U29mdHdhcmUARmlnbWGesZZjAAAFHUlEQVR4Xu1aC3HdMBAMhEAIhEII
+        EAAACxABrSO9dQAAAA50RVh0U29mdHdhcmUARmlnbWGesZZjAAAFHUlEQVR4Xu1aC3HdMBAMhEAIhEII
         g4ZBy6BlkDBIGKQMWgaFEAiFUAjX2cut3vosx3Ysv/pltDOe9/Q7yXer08nS1VVHR4aZPdv+eMz9dhwM
         ZnYbxnoJUuzxQDZwm/vvOBDM7EcY6lMuawUh3FMu6zgQzOwPnpzfGmb228z+5vytCLl4fuayDDO7NrOv
         Svwg6iBvCugDfeX8GjiunD8HjCPGw2e1NzWzm3iv61w2CTO7ixn7JZe1hpk97LFUkGRLCB1KAh4k7W2X
@@ -849,6 +849,21 @@
         0XMtJRhk0SgYBcMBAABsa2K5LS7bmAAAAABJRU5ErkJggg==
 </value>
   </data>
+  <metadata name="colNo.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="colWaktu.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="colKasir.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="colProduk.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="colTotal.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
   <metadata name="colNo.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>

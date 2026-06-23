@@ -386,6 +386,7 @@
             label6.Size = new Size(126, 37);
             label6.TabIndex = 3;
             label6.Text = "-";
+            label6.Click += label6_Click;
             // 
             // label8
             // 
@@ -453,6 +454,7 @@
             label3.Size = new Size(126, 37);
             label3.TabIndex = 3;
             label3.Text = "-";
+            label3.Click += label3_Click;
             // 
             // label2
             // 

@@ -220,7 +220,7 @@
             // label10
             // 
             label10.Image = (Image)resources.GetObject("label10.Image");
-            label10.Location = new Point(373, 52);
+            label10.Location = new Point(343, 48);
             label10.Margin = new Padding(4, 0, 4, 0);
             label10.Name = "label10";
             label10.Size = new Size(377, 38);
@@ -673,6 +673,7 @@
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1924, 1050);
+            Controls.Add(label9);
             Controls.Add(panel6);
             Controls.Add(tableLayoutPanel4);
             Controls.Add(tableLayoutPanel3);
@@ -685,7 +686,6 @@
             Controls.Add(label1);
             Controls.Add(label2);
             Controls.Add(label10);
-            Controls.Add(label9);
             Controls.Add(panel1);
             Margin = new Padding(4, 5, 4, 5);
             Name = "Fitur6ManagerFiturMonitoring";
